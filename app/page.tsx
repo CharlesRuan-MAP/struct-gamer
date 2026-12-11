@@ -1,5 +1,6 @@
 import Button from "./components/Button";
 import ProductCard from "./components/ProductCard";
+import Categorias from "./components/Categorias";
 
 export default function Home() {
   const produtos = [
@@ -29,7 +30,7 @@ export default function Home() {
           </Button>
         </div>
       </section>
-
+      <Categorias />
       <section className="mt-8">
         <h2 className="text-2xl font-bold text-slate-900">
           Produtos em Destaque
