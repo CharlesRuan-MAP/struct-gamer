@@ -35,7 +35,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-slate-700 py-4 text-center text-xs">
-        © {new Date().getFullYear()} Struct Gamer. Todos os direitos reservados.
+    © 2026 Struct Gamer. Todos os direitos reservados.
       </div>
     </footer>
   );
