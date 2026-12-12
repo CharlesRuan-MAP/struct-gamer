@@ -9,29 +9,31 @@ export default function LoginForm() {
 
     return(
 
- <div>
-    
-    <h1>Login</h1>
-    
-    <Input 
-        label="E-mail"
-        type="email"
-        placeholder="Digite seu e-mail"
-    />
+<div className="flex justify-center items-center min-h-screen">
 
-    <Input 
-        label="Senha"
-        type="password"
-        placeholder="Digite sua senha"
-    />
+    <div className="w-full max-w-md gap-4 p-8 flex flex-col shadow-lg bg-white rounded-xl">
+    
+        <h1>Login</h1>
+    
+        <Input 
+            label="E-mail"
+            type="email"
+            placeholder="Digite seu e-mail"
+        />
 
-    <Button variant="primary">
-        Entrar
-    </Button> 
+        <Input 
+            label="Senha"
+            type="password"
+         placeholder="Digite sua senha"
+         />  
+
+        <Button variant="primary">
+            Entrar
+        </Button> 
+
+    </div>
 
 </div>
-
-
    );
 }
 
