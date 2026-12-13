@@ -14,6 +14,7 @@ const links = [
 export default function Navbar() {
   const [aberto, setAberto] = useState(false);
   const { data: session, status } = useSession();
+  const carregando = status === "loading";
 
   console.log(status)
   console.log(session)
@@ -33,27 +34,28 @@ export default function Navbar() {
             </Link>
           ))}
 
-          {status === "authenticated" ? (
-            <div className="flex items-center gap-4">
-              <p>Olá, {session?.user?.name}!</p>
+          {!carregando && (
+            status === "authenticated" ? (
+              <div className="flex items-center gap-4">
+                <p>Olá, {session?.user?.name}!</p>
 
-              <button
-                onClick={() => signOut({ redirectTo: "/" })}
-                 className="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700"
+                <button
+                  type="button"
+                  onClick={() => signOut({ redirectTo: "/" })}
+                  className="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700"
+                >
+                  Sair
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="rounded-lg bg-lime-400 px-4 py-2 font-semibold text-slate-900 hover:bg-lime-300"
               >
-               Sair
-              </button>
-            </div>
-
-          ) : (
-            
-            <Link
-               href="/login"
-               className="rounded-lg bg-lime-400 px-4 py-2 font-semibold text-slate-900 hover:bg-lime-300"
-            >
-              Entrar
-             </Link>
-)}
+                Entrar
+              </Link>
+            )
+          )}
         </nav>
 
         {/* Botão do menu no celular */}
@@ -80,13 +82,34 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/login"
-            onClick={() => setAberto(false)}
-            className="rounded-lg bg-lime-400 px-4 py-2 text-center font-semibold text-slate-900"
-          >
-            Entrar
-          </Link>
+
+          {!carregando && (
+            status === "authenticated" ? (
+              <div className="flex flex-col gap-3">
+                <p>Olá, {session?.user?.name}!</p>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAberto(false);
+                    signOut({ redirectTo: "/" });
+                  }}
+                  className="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white"
+                >
+                  Sair
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                onClick={() => setAberto(false)}
+                className="rounded-lg bg-lime-400 px-4 py-2 text-center font-semibold text-slate-900"
+              >
+                Entrar
+              </Link>
+            )
+          )}
+
         </nav>
       )}
     </header>
