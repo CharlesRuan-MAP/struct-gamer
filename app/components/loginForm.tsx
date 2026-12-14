@@ -32,6 +32,7 @@ export default function LoginForm() {
         } 
 
         else {
+            setError("");
             router.replace("/");
         }
 

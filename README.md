@@ -86,6 +86,11 @@ Existem dois níveis de permissão:
 - USER: usuário comum.
 - ADMIN: administrador.
 
+A função isAdmin(), disponível em lib/authorization.ts,
+verifica no servidor se o usuário possui permissão administrativa.
+
+Deve ser utilizada nas páginas e operações administrativas do CRUD.
+
 ## Organização das branches
 
 - main: versão estável do projeto.
