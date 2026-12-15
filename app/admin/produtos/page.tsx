@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
 export default async function ProdutosPage(){
@@ -9,8 +10,15 @@ export default async function ProdutosPage(){
 
   return (
     <main className="mx-auto max-w-4xl p-6">
-      <h1 className="mb-4 text-2xl font-bold">Produtos</h1>
-
+      <div className="mb-4 flex items-center justify-between">
+        <h1 className="text-2xl font-bold">Produtos</h1>
+        <Link
+          href="/admin/produtos/novo"
+          className="rounded-lg bg-indigo-600 px-4 py-2 text-white"
+        >
+          Novo produto
+        </Link>
+      </div>
       {products.length === 0 ? (
         <p>Nenhum produto cadastrado.</p>
       ) : (
