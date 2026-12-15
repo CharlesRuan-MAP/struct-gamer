@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useSession, signOut } from "next-auth/react";
+
 
 const links = [
   { href: "/", label: "Início" },
@@ -11,6 +13,8 @@ const links = [
 
 export default function Navbar() {
   const [aberto, setAberto] = useState(false);
+  const { data: session, status } = useSession();
+  const carregando = status === "loading";
 
   return (
     <header className="sticky top-0 z-50 bg-blue-700 text-white">
@@ -26,12 +30,29 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/login"
-            className="rounded-lg bg-lime-400 px-4 py-2 font-semibold text-slate-900 hover:bg-lime-300"
-          >
-            Entrar
-          </Link>
+
+          {!carregando && (
+            status === "authenticated" ? (
+              <div className="flex items-center gap-4">
+                <p>Olá, {session?.user?.name}!</p>
+
+                <button
+                  type="button"
+                  onClick={() => signOut({ redirectTo: "/" })}
+                  className="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700"
+                >
+                  Sair
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="rounded-lg bg-lime-400 px-4 py-2 font-semibold text-slate-900 hover:bg-lime-300"
+              >
+                Entrar
+              </Link>
+            )
+          )}
         </nav>
 
         {/* Botão do menu no celular */}
@@ -58,13 +79,34 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/login"
-            onClick={() => setAberto(false)}
-            className="rounded-lg bg-lime-400 px-4 py-2 text-center font-semibold text-slate-900"
-          >
-            Entrar
-          </Link>
+
+          {!carregando && (
+            status === "authenticated" ? (
+              <div className="flex flex-col gap-3">
+                <p>Olá, {session?.user?.name}!</p>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAberto(false);
+                    signOut({ redirectTo: "/" });
+                  }}
+                  className="rounded-lg bg-red-600 px-4 py-2 font-semibold text-white"
+                >
+                  Sair
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                onClick={() => setAberto(false)}
+                className="rounded-lg bg-lime-400 px-4 py-2 text-center font-semibold text-slate-900"
+              >
+                Entrar
+              </Link>
+            )
+          )}
+
         </nav>
       )}
     </header>
