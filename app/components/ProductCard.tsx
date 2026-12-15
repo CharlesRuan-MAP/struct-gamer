@@ -1,13 +1,25 @@
-import Button from "./Button";
+"use client";
 
+import { useRouter } from "next/navigation";
+import Button from "./Button";
+import { useCart } from "./CartContext";
 
 type ProductCardProps = {
+  id: number;
   nome: string;
   preco: number;
   imagem?: string;
 };
 
-export default function ProductCard({ nome, preco, imagem }: ProductCardProps) {
+export default function ProductCard({ id, nome, preco, imagem }: ProductCardProps) {
+  const { adicionar } = useCart();
+  const router = useRouter();
+
+  function comprar() {
+    adicionar({ id, nome, preco });
+    router.push("/carrinho");
+  }
+
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-3">
       {imagem ? (
@@ -26,7 +38,9 @@ export default function ProductCard({ nome, preco, imagem }: ProductCardProps) {
         {preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
       </span>
 
-      <Button className="mt-4 w-full py-2">Comprar</Button>
+      <Button type="button" onClick={comprar} className="mt-4 w-full py-2">
+        Comprar
+      </Button>
     </div>
   );
 }
