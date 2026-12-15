@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Button from "./Button";
 import { useCart } from "./CartContext";
@@ -12,12 +13,19 @@ type ProductCardProps = {
 };
 
 export default function ProductCard({ id, nome, preco, imagem }: ProductCardProps) {
-  const { adicionar } = useCart();
+  const { adicionar, comprarAgora } = useCart();
   const router = useRouter();
+  const [adicionado, setAdicionado] = useState(false);
+
+  function adicionarAoCarrinho() {
+    adicionar({ id, nome, preco });
+    setAdicionado(true);
+    setTimeout(() => setAdicionado(false), 1500);
+  }
 
   function comprar() {
-    adicionar({ id, nome, preco });
-    router.push("/carrinho");
+    comprarAgora({ id, nome, preco });
+    router.push("/checkout");
   }
 
   return (
@@ -38,9 +46,19 @@ export default function ProductCard({ id, nome, preco, imagem }: ProductCardProp
         {preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
       </span>
 
-      <Button type="button" onClick={comprar} className="mt-4 w-full py-2">
-        Comprar
-      </Button>
+      <div className="mt-4 flex flex-col gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          onClick={adicionarAoCarrinho}
+          className="w-full py-2"
+        >
+          {adicionado ? "Adicionado ✓" : "Adicionar ao carrinho"}
+        </Button>
+        <Button type="button" onClick={comprar} className="w-full py-2">
+          Comprar
+        </Button>
+      </div>
     </div>
   );
 }

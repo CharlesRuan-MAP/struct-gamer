@@ -23,6 +23,9 @@ type CartContextType = {
   remover: (id: number) => void;
   alterarQuantidade: (id: number, quantidade: number) => void;
   limpar: () => void;
+  compraDireta: CartItem | null;
+  comprarAgora: (produto: Omit<CartItem, "quantidade">) => void;
+  limparCompraDireta: () => void;
 };
 
 const CartContext = createContext<CartContextType | null>(null);
@@ -30,6 +33,7 @@ const CartContext = createContext<CartContextType | null>(null);
 export function CartProvider({ children }: { children: ReactNode }) {
   const [itens, setItens] = useState<CartItem[]>([]);
   const [carregado, setCarregado] = useState(false);
+  const [compraDireta, setCompraDireta] = useState<CartItem | null>(null);
 
   // Lê o carrinho salvo quando a página abre
   useEffect(() => {
@@ -78,6 +82,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItens([]);
   }
 
+  function comprarAgora(produto: Omit<CartItem, "quantidade">) {
+    setCompraDireta({ ...produto, quantidade: 1 });
+  }
+
+  function limparCompraDireta() {
+    setCompraDireta(null);
+  }
+
   const totalItens = itens.reduce((soma, item) => soma + item.quantidade, 0);
   const total = itens.reduce(
     (soma, item) => soma + item.preco * item.quantidade,
@@ -86,7 +98,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   return (
     <CartContext.Provider
-      value={{ itens, totalItens, total, adicionar, remover, alterarQuantidade, limpar }}
+      value={{
+        itens,
+        totalItens,
+        total,
+        adicionar,
+        remover,
+        alterarQuantidade,
+        limpar,
+        compraDireta,
+        comprarAgora,
+        limparCompraDireta,
+      }}
     >
       {children}
     </CartContext.Provider>
