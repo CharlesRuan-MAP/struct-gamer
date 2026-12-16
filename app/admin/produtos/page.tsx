@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import DeleteButton from "@/app/components/DeleteButton";
+import { deleteProduct } from "./actions";
 
 export default async function ProdutosPage(){
     const products = await prisma.product.findMany({
@@ -44,6 +46,7 @@ export default async function ProdutosPage(){
                     <Link href={`/admin/produtos/${p.id}/editar`} className="text-indigo-600 hover:underline">
                       Editar
                     </Link>
+                    <DeleteButton action={deleteProduct.bind(null, p.id)} />
                   </td>
                 </tr>
               ))}

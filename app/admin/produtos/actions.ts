@@ -34,3 +34,9 @@ export async function updateProduct(id: number, formData: FormData){
     revalidatePath("/admin/produtos");
     redirect("/admin/produtos");
 }
+
+//Deleta o produto
+export async function deleteProduct(id: number) {
+    await prisma.product.delete({where: { id } });
+    revalidatePath("/admin/produtos");
+}
