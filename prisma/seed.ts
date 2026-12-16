@@ -2,7 +2,20 @@ import "dotenv/config";
 import { prisma } from "../lib/prisma";
 import bcrypt from "bcryptjs";
 
-async function main() {
+const categorias = ["Mouses", "Teclados", "Headsets", "Monitores", "Cadeiras", "Acessórios"];
+
+async function seedCategories() {
+  for (const name of categorias) {
+    await prisma.category.upsert({
+      where: { name },
+      update: {},
+      create: { name },
+    });
+  }
+  console.log(`${categorias.length} categorias garantidas`);
+}
+
+async function seedAdmin() {
   const name = process.env.ADMIN_NAME || "Admin";
   const email = process.env.ADMIN_EMAIL;
   const password = process.env.ADMIN_PASSWORD;
@@ -15,15 +28,12 @@ async function main() {
     throw new Error("Senha muito longa");
   }
 
-  const existente = await prisma.user.findUnique({
-    where: { email },
-  });
+  const existente = await prisma.user.findUnique({ where: { email } });
 
   if (existente) {
     if (existente.role !== "ADMIN") {
       throw new Error("Este e-mail pertence a um usuário comum");
     }
-
     console.log("Administrador já cadastrado");
     return;
   }
@@ -38,6 +48,11 @@ async function main() {
   });
 
   console.log("Administrador criado com sucesso!");
+}
+
+async function main() {
+  await seedCategories();
+  await seedAdmin();
 }
 
 main()
