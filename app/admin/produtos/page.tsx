@@ -29,6 +29,7 @@ export default async function ProdutosPage(){
                 <th className="p-2">Nome</th>
                 <th className="p-2">Categoria</th>
                 <th className="p-2">Preço</th>
+                <th className="p-2">Ações</th>
               </tr>
             </thead>
             <tbody>
@@ -38,6 +39,11 @@ export default async function ProdutosPage(){
                   <td className="p-2">{p.category?.name ?? "-"}</td>
                   <td className="p-2">
                     {p.price.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
+                  </td>
+                  <td className="p-2">
+                    <Link href={`/admin/produtos/${p.id}/editar`} className="text-indigo-600 hover:underline">
+                      Editar
+                    </Link>
                   </td>
                 </tr>
               ))}
