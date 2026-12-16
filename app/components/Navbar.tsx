@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
-
+import CarrinhoLink from "./CarrinhoLink";
 
 const links = [
   { href: "/", label: "Início" },
@@ -31,8 +31,10 @@ export default function Navbar() {
             </Link>
           ))}
 
-          {!carregando && (
-            status === "authenticated" ? (
+          <CarrinhoLink />
+
+          {!carregando &&
+            (status === "authenticated" ? (
               <div className="flex items-center gap-4">
                 <p>Olá, {session?.user?.name}!</p>
 
@@ -51,20 +53,23 @@ export default function Navbar() {
               >
                 Entrar
               </Link>
-            )
-          )}
+            ))}
         </nav>
 
-        {/* Botão do menu no celular */}
-        <button
-          type="button"
-          onClick={() => setAberto(!aberto)}
-          aria-label="Abrir menu"
-          aria-expanded={aberto}
-          className="text-2xl md:hidden"
-        >
-          {aberto ? "✕" : "☰"}
-        </button>
+        {/* Carrinho e botão do menu no celular */}
+        <div className="flex items-center gap-4 md:hidden">
+          <CarrinhoLink />
+
+          <button
+            type="button"
+            onClick={() => setAberto(!aberto)}
+            aria-label="Abrir menu"
+            aria-expanded={aberto}
+            className="text-2xl"
+          >
+            {aberto ? "✕" : "☰"}
+          </button>
+        </div>
       </div>
 
       {/* Menu aberto no celular */}
@@ -80,8 +85,8 @@ export default function Navbar() {
             </Link>
           ))}
 
-          {!carregando && (
-            status === "authenticated" ? (
+          {!carregando &&
+            (status === "authenticated" ? (
               <div className="flex flex-col gap-3">
                 <p>Olá, {session?.user?.name}!</p>
 
@@ -104,9 +109,7 @@ export default function Navbar() {
               >
                 Entrar
               </Link>
-            )
-          )}
-
+            ))}
         </nav>
       )}
     </header>
