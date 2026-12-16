@@ -194,12 +194,4 @@ Confira se `AUTH_SECRET` está definido no `.env` e reinicie o servidor de desen
 - Abra Pull Requests para integrar alterações e solicite revisão antes de mesclar.
 - Use os prefixos de commit `feat`, `fix`, `docs`, `refactor` e `chore`, conforme o tipo da alteração.
 
-## Equipe e divisão de frentes
 
-- `<!-- preencher -->` Nome: ____________________; responsabilidade: ____________________.
-- `<!-- preencher -->` Nome: ____________________; responsabilidade: ____________________.
-- `<!-- preencher -->` Nome: ____________________; responsabilidade: ____________________.
-
-## Itens a confirmar
-
-- Nomes das pessoas da equipe e suas responsabilidades; preencher os marcadores acima.
