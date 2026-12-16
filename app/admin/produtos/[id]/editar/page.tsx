@@ -1,13 +1,18 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-admin";
 import ProductForm from "../../../../components/ProductForm";
 import { updateProduct } from "@/app/admin/produtos/actions";
+
+export const instant = false;
 
 export default async function EditarProduto({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdmin();
+
   const { id } = await params;
   const product = await prisma.product.findUnique({ where: { id: Number(id) } });
 

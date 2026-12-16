@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-admin";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -21,6 +22,8 @@ function lerFormulario(formData : FormData){
 
 //Cria o produto
 export async function createProduct(formData: FormData){
+    await requireAdmin();
+
     const data = lerFormulario(formData);
     await prisma.product.create({ data });
     revalidatePath("/admin/produtos");
@@ -29,6 +32,8 @@ export async function createProduct(formData: FormData){
 
 //Edita o produto(igual a criar porém passa o o ID de um produto ja existente)
 export async function updateProduct(id: number, formData: FormData){
+    await requireAdmin();
+
     const data = lerFormulario(formData);
     await prisma.product.update({ where: {id}, data});
     revalidatePath("/admin/produtos");
@@ -37,6 +42,8 @@ export async function updateProduct(id: number, formData: FormData){
 
 //Deleta o produto
 export async function deleteProduct(id: number) {
+    await requireAdmin();
+
     await prisma.product.delete({where: { id } });
     revalidatePath("/admin/produtos");
 }

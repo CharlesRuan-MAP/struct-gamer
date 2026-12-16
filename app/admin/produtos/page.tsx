@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-admin";
 import DeleteButton from "@/app/components/DeleteButton";
 import { deleteProduct } from "./actions";
 
+export const instant = false;
+
 export default async function ProdutosPage(){
+    await requireAdmin();
+
     const products = await prisma.product.findMany({
         include : {category: true},
         orderBy: {id : "desc"},

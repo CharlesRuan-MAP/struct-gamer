@@ -36,6 +36,16 @@ export default function Navbar() {
               <div className="flex items-center gap-4">
                 <p>Olá, {session?.user?.name}!</p>
 
+                {/* A visibilidade do link é só conveniência; páginas e actions validam no servidor. */}
+                {session?.user?.role === "ADMIN" && (
+                  <Link
+                    href="/admin/produtos"
+                    className="rounded-lg border border-lime-300 px-4 py-2 font-semibold text-white hover:bg-blue-600"
+                  >
+                    Painel Admin
+                  </Link>
+                )}
+
                 <button
                   type="button"
                   onClick={() => signOut({ redirectTo: "/" })}
@@ -84,6 +94,16 @@ export default function Navbar() {
             status === "authenticated" ? (
               <div className="flex flex-col gap-3">
                 <p>Olá, {session?.user?.name}!</p>
+
+                {session?.user?.role === "ADMIN" && (
+                  <Link
+                    href="/admin/produtos"
+                    onClick={() => setAberto(false)}
+                    className="rounded-lg border border-lime-300 px-4 py-2 text-center font-semibold text-white hover:bg-blue-600"
+                  >
+                    Painel Admin
+                  </Link>
+                )}
 
                 <button
                   type="button"

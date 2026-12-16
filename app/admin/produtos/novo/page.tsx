@@ -1,8 +1,13 @@
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/require-admin";
 import ProductForm from "@/app/components/ProductForm";
 import { createProduct } from "../actions";
 
+export const instant = false;
+
 export default async function NovoProduto(){
+    await requireAdmin();
+
     const categories = await prisma.category.findMany();
 
     return(
