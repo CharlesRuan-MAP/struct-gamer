@@ -30,7 +30,7 @@ export default async function Categorias() {
         {categorias.map((categoria) => (
           <Link
             key={categoria.id}
-            href={`/catalogo?categoria=${encodeURIComponent(categoria.name)}`}
+            href={`/catalogo?categoria=${categoria.id}`}
             className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-white p-4 text-slate-700 transition-colors hover:border-blue-700 hover:text-blue-700"
           >
             <span className="text-3xl">
