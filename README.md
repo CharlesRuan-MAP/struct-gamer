@@ -257,14 +257,23 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 
 ## Equipe e divisão de frentes
 
+## 👥 Equipe
+
 <table>
   <tr>
+    <td align="center" width="220">
+      <a href="https://github.com/CharlesRuan-MAP">
+        <img src="https://github.com/CharlesRuan-MAP.png?size=100" width="90" alt="Nome do integrante"><br>
+        <b>Charles Ruan</b>
+      </a><br>
+      <sub>Frente A · Autenticação e base do projeto</sub>
+    </td>
     <td align="center" width="220">
       <a href="https://github.com/selksi">
         <img src="https://github.com/selksi.png?size=100" width="90" alt="Samuel Carvalho"><br>
         <b>Samuel Carvalho</b>
       </a><br>
-      <sub>Frente B · Catálogo e Área Administrativa</sub>
+      <sub>Frente B · Catálogo e CRUD da Área Administrativa</sub>
     </td>
     <td align="center" width="220">
       <a href="https://github.com/joaodias67">
@@ -272,13 +281,6 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
         <b>João Dias</b>
       </a><br>
       <sub>Frente C · Homepage e Landing Page</sub>
-    </td>
-    <td align="center" width="220">
-      <a href="https://github.com/CharlesRuan-MAP">
-        <img src="https://github.com/CharlesRuan-MAP.png?size=100" width="90" alt="Nome do integrante"><br>
-        <b>Nome do integrante</b>
-      </a><br>
-      <sub>Frente A · Autenticação e base do projeto</sub>
     </td>
   </tr>
 </table>
