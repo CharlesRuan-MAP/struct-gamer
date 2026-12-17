@@ -1,6 +1,6 @@
+import { Suspense } from "react";
 import Button from "../components/Button";
-import ProductCard from "../components/ProductCard";
-
+import ProdutosDestaque from "../components/ProdutosDestaque";
 const vantagens = [
   {
     icone: "🚚",
@@ -30,11 +30,8 @@ const passos = [
   { numero: "3", titulo: "Receba em casa", texto: "Acompanhe o pedido até a porta da sua casa." },
 ];
 
-const destaques = [
-  { nome: "Mouse Gamer", preco: 150 },
-  { nome: "Teclado Mecanico", preco: 200 },
-  { nome: "Headset Gamer", preco: 300 },
-];
+
+
 
 export default function Landing() {
   return (
@@ -104,19 +101,18 @@ export default function Landing() {
       </section>
 
       {/* Destaques */}
-      <section className="mx-auto max-w-6xl px-6 py-12">
-        <h2 className="text-2xl font-bold text-slate-900">Mais procurados</h2>
+<section className="mx-auto max-w-6xl px-6 py-12">
+  <h2 className="text-2xl font-bold text-slate-900">Mais procurados</h2>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {destaques.map((produto) => (
-            <ProductCard
-              key={produto.nome}
-              nome={produto.nome}
-              preco={produto.preco}
-            />
-          ))}
-        </div>
-      </section>
+  <Suspense
+    fallback={<p className="mt-4 text-slate-500">Carregando produtos...</p>}
+  >
+    <ProdutosDestaque
+      limite={3}
+      className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+    />
+  </Suspense>
+</section>
 
       {/* Chamada final */}
       <section className="bg-blue-700">
