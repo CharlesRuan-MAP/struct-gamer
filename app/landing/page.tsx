@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import Button from "../components/Button";
 import ProdutosDestaque from "../components/ProdutosDestaque";
+import BotaoLogin from "../components/BotaoLogin";
+
 const vantagens = [
   {
     icone: "🚚",
@@ -38,7 +40,7 @@ export default function Landing() {
     <div>
       {/* Topo (hero) */}
       <section className="bg-sky-50">
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-6 py-16 md:py-2">
           <span className="inline-block rounded-md bg-lime-400 px-3 py-1 text-sm font-bold text-slate-900">
             Struct Gamer
           </span>
@@ -50,13 +52,17 @@ export default function Landing() {
             garantia em todos os produtos.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/catalogo">Ver catálogo</Button>
-            <Button href="/login" variant="outline">
-              Entrar
+          <div className="mt-12 flex flex-wrap justify-center gap-3">
+
+            <Button href="/catalogo" variant="primary" className="w-40">
+              Ver catálogo
             </Button>
+
+            <BotaoLogin className="w-40" />
+
           </div>
         </div>
+
       </section>
 
       {/* Vantagens */}
@@ -101,18 +107,18 @@ export default function Landing() {
       </section>
 
       {/* Destaques */}
-<section className="mx-auto max-w-6xl px-6 py-12">
-  <h2 className="text-2xl font-bold text-slate-900">Mais procurados</h2>
+      <section className="mx-auto max-w-6xl px-6 py-12">
+        <h2 className="text-2xl font-bold text-slate-900">Mais procurados</h2>
 
-  <Suspense
-    fallback={<p className="mt-4 text-slate-500">Carregando produtos...</p>}
-  >
-    <ProdutosDestaque
-      limite={3}
-      className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-    />
-  </Suspense>
-</section>
+        <Suspense
+          fallback={<p className="mt-4 text-slate-500">Carregando produtos...</p>}
+        >
+          <ProdutosDestaque
+            limite={3}
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          />
+        </Suspense>
+      </section>
 
       {/* Chamada final */}
       <section className="bg-blue-700">
@@ -127,12 +133,6 @@ export default function Landing() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button href="/catalogo" variant="accent">
               Ver catálogo
-            </Button>
-            <Button
-              href="/login"
-              className="border border-white bg-transparent hover:bg-blue-800"
-            >
-              Entrar
             </Button>
           </div>
         </div>
