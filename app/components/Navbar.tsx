@@ -20,7 +20,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 bg-blue-700 text-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="text-lg font-bold">
-          Struct Gamer
+          {"{Struct}"}  Gamer
         </Link>
 
         {/* Menu para telas médias e grandes */}
