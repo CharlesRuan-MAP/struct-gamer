@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <div>
       <section
-        className="bg-slate-950 bg-cover bg-no-repeat bg-left md:[background-position:right_-200px]"
+        className="bg-slate-950 bg-cover bg-no-repeat bg-left xl:[background-position:right_25%]"
         style={{ backgroundImage: "url('/banner-natal.png')" }}
       >
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-28 md:bg-[position:100%_25%]">
