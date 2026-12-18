@@ -20,7 +20,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 bg-blue-700 text-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="text-lg font-bold">
-          Struct Gamer
+          {"{Struct}"}  Gamer
         </Link>
 
         {/* Menu para telas médias e grandes */}
@@ -37,6 +37,16 @@ export default function Navbar() {
             (status === "authenticated" ? (
               <div className="flex items-center gap-4">
                 <p>Olá, {session?.user?.name}!</p>
+
+                {/* A visibilidade do link é só conveniência; páginas e actions validam no servidor. */}
+                {session?.user?.role === "ADMIN" && (
+                  <Link
+                    href="/admin/produtos"
+                    className="rounded-lg border border-lime-300 px-4 py-2 font-semibold text-white hover:bg-blue-600"
+                  >
+                    Painel Admin
+                  </Link>
+                )}
 
                 <button
                   type="button"
@@ -89,6 +99,16 @@ export default function Navbar() {
             (status === "authenticated" ? (
               <div className="flex flex-col gap-3">
                 <p>Olá, {session?.user?.name}!</p>
+
+                {session?.user?.role === "ADMIN" && (
+                  <Link
+                    href="/admin/produtos"
+                    onClick={() => setAberto(false)}
+                    className="rounded-lg border border-lime-300 px-4 py-2 text-center font-semibold text-white hover:bg-blue-600"
+                  >
+                    Painel Admin
+                  </Link>
+                )}
 
                 <button
                   type="button"

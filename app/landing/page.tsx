@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import Button from "../components/Button";
-import ProductCard from "../components/ProductCard";
+import ProdutosDestaque from "../components/ProdutosDestaque";
+import BotaoLogin from "../components/BotaoLogin";
 
 const vantagens = [
   {
@@ -30,37 +32,46 @@ const passos = [
   { numero: "3", titulo: "Receba em casa", texto: "Acompanhe o pedido até a porta da sua casa." },
 ];
 
-const destaques = [
-  { nome: "Mouse Gamer", preco: 150 },
-  { nome: "Teclado Mecanico", preco: 200 },
-  { nome: "Headset Gamer", preco: 300 },
-];
+
+
 
 export default function Landing() {
   return (
     <div>
       {/* Topo (hero) */}
-      <section className="bg-sky-50">
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-          <span className="inline-block rounded-md bg-lime-400 px-3 py-1 text-sm font-bold text-slate-900">
-            Struct Gamer
-          </span>
-          <h1 className="mt-4 max-w-2xl text-3xl font-bold text-slate-900 md:text-5xl">
-            Monte o setup que o seu jogo merece
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-slate-600">
-            Periféricos e eletrônicos gamer com preço justo, entrega rápida e
-            garantia em todos os produtos.
-          </p>
+      <section className="bg-slate-950 bg-cover bg-center md:bg-right">
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/catalogo">Ver catálogo</Button>
-            <Button href="/login" variant="outline">
-              Entrar
-            </Button>
-          </div>
-        </div>
-      </section>
+  <div
+    className="bg-cover bg-left"
+    style={{ backgroundImage: "url('/banner-sobre.png')" }}
+  >
+    <div className="mx-auto max-w-6xl px-6 py-1 md:py-44">
+
+      <span className="font-mono font-bold text-lime-400">
+        {"{Struct}"} Gamer
+      </span>
+
+      <h1 className="mt-4 max-w-lg text-4xl font-bold text-white md:text-5xl">
+        Tecnologia de outro universo.
+      </h1>
+
+      <p className="mt-4 max-w-md text-lg text-slate-300">
+        Nossa missão é levar desempenho, inovação e qualidade
+        para o seu setup.
+      </p>
+
+      <div className="mt-8 mb-8 flex flex-wrap gap-3">
+        <Button href="/catalogo" variant="primary">
+          Explorar catálogo
+        </Button>
+
+        <BotaoLogin />
+      </div>
+
+    </div>
+  </div>
+
+</section>
 
       {/* Vantagens */}
       <section className="mx-auto max-w-6xl px-6 py-12">
@@ -107,15 +118,14 @@ export default function Landing() {
       <section className="mx-auto max-w-6xl px-6 py-12">
         <h2 className="text-2xl font-bold text-slate-900">Mais procurados</h2>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {destaques.map((produto) => (
-            <ProductCard
-              key={produto.nome}
-              nome={produto.nome}
-              preco={produto.preco}
-            />
-          ))}
-        </div>
+        <Suspense
+          fallback={<p className="mt-4 text-slate-500">Carregando produtos...</p>}
+        >
+          <ProdutosDestaque
+            limite={3}
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          />
+        </Suspense>
       </section>
 
       {/* Chamada final */}
@@ -129,14 +139,8 @@ export default function Landing() {
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button href="/catalogo" variant="accent">
+            <Button href="/" variant="accent">
               Ver catálogo
-            </Button>
-            <Button
-              href="/login"
-              className="border border-white bg-transparent hover:bg-blue-800"
-            >
-              Entrar
             </Button>
           </div>
         </div>
