@@ -139,7 +139,7 @@ export default function Landing() {
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button href="/catalogo" variant="accent">
+            <Button href="/" variant="accent">
               Ver catálogo
             </Button>
           </div>
