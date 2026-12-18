@@ -39,31 +39,39 @@ export default function Landing() {
   return (
     <div>
       {/* Topo (hero) */}
-      <section className="bg-sky-50">
-        <div className="mx-auto max-w-6xl px-6 py-16 md:py-2">
-          <span className="inline-block rounded-md bg-lime-400 px-3 py-1 text-sm font-bold text-slate-900">
-            Struct Gamer
-          </span>
-          <h1 className="mt-4 max-w-2xl text-3xl font-bold text-slate-900 md:text-5xl">
-            Monte o setup que o seu jogo merece
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-slate-600">
-            Periféricos e eletrônicos gamer com preço justo, entrega rápida e
-            garantia em todos os produtos.
-          </p>
+      <section className="bg-slate-950 bg-cover bg-center md:bg-right">
 
-          <div className="mt-12 flex flex-wrap justify-center gap-3">
+  <div
+    className="bg-cover bg-left"
+    style={{ backgroundImage: "url('/banner-sobre.png')" }}
+  >
+    <div className="mx-auto max-w-6xl px-6 py-1 md:py-44">
 
-            <Button href="/catalogo" variant="primary" className="w-40">
-              Ver catálogo
-            </Button>
+      <span className="font-mono font-bold text-lime-400">
+        {"{Struct}"} Gamer
+      </span>
 
-            <BotaoLogin className="w-40" />
+      <h1 className="mt-4 max-w-lg text-4xl font-bold text-white md:text-5xl">
+        Tecnologia de outro universo.
+      </h1>
 
-          </div>
-        </div>
+      <p className="mt-4 max-w-md text-lg text-slate-300">
+        Nossa missão é levar desempenho, inovação e qualidade
+        para o seu setup.
+      </p>
 
-      </section>
+      <div className="mt-8 mb-8 flex flex-wrap gap-3">
+        <Button href="/catalogo" variant="primary">
+          Explorar catálogo
+        </Button>
+
+        <BotaoLogin />
+      </div>
+
+    </div>
+  </div>
+
+</section>
 
       {/* Vantagens */}
       <section className="mx-auto max-w-6xl px-6 py-12">
@@ -131,7 +139,7 @@ export default function Landing() {
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button href="/catalogo" variant="accent">
+            <Button href="/" variant="accent">
               Ver catálogo
             </Button>
           </div>
